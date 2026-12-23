@@ -184,6 +184,9 @@ settings:
 
 catalogs:
   default:
+    '@hono/aws-lambda':
+      specifier: ^1.0.3
+      version: 1.0.3
     '@hono/node-server':
       specifier: 2.1.13
       version: 2.1.13
@@ -336,6 +339,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@hono/aws-lambda':
+        specifier: 'catalog:'
+        version: 1.0.3(hono@5.0.5)
       '@hono/node-server':
         specifier: 'catalog:'
         version: 2.1.13(hono@5.0.5)
@@ -962,6 +968,12 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@hono/aws-lambda@1.0.3':
+    resolution: {integrity: sha512-EIj0KgAhUXtd2tIIWDyql9nEwFer+DzliaSW9lKA+zlkKnxR6NmzgGZgbctiDhH5yrzEWRBayFu7beR6BYM35A==}
+    engines: {node: '>=16.9.0'}
+    peerDependencies:
+      hono: '>=4.13.9 || ^5.0.0-0'
 
   '@hono/node-server@2.1.13':
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
@@ -4428,6 +4440,10 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@hono/aws-lambda@1.0.3(hono@5.0.5)':
+    dependencies:
+      hono: 5.0.5
 
   '@hono/node-server@2.1.13(hono@5.0.5)':
     dependencies:
