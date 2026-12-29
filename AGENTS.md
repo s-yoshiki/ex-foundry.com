@@ -14,6 +14,18 @@ This repository is the reference pnpm/Turborepo layout for ex-foundry projects.
 - Packages must never import from an application.
 - Do not edit generated directories such as `dist`, `.turbo`, or `node_modules`.
 
+## Working rules
+
+- Run `git status --short --branch` before editing and preserve existing changes.
+- Keep the standard root script names (`check`, `check:fix`, `format`, `format:check`, `lint`,
+  `typecheck`, `test`, `build`, `verify`); GitHub Actions validates through `pnpm verify`.
+- Shared lint and format settings live in `configs/oxlint/` and `configs/oxfmt/`; the root
+  `oxlint.config.ts` and `oxfmt.config.ts` are the entry points.
+- Shared TypeScript settings live in `configs/tsconfig/` (`@repo/typescript-config`); keep
+  app-specific paths, includes, and overrides in the consuming `tsconfig.json`.
+- Deploy, CDK bootstrap/destroy, and cloud or GitHub mutations change external state. Run them
+  only on an explicit request with a confirmed target.
+
 ## Frontend
 
 - Split `apps/*/src/features/<feature>/` by user-facing capability, not by

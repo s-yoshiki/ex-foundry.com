@@ -32,5 +32,6 @@
 | [0020](0020-biome-strict-rule-preset.md)             | Biomeの適用可能なルールを厳格化する              | Superseded by [0021](0021-oxlint-oxfmt-toolchain.md) |
 | [0021](0021-oxlint-oxfmt-toolchain.md)               | Oxlint と Oxfmt を lint / formatter に使う       | Accepted                                             |
 | [0022](0022-verify-without-build.md)                 | verify から独立した build 検証を除外する         | Accepted                                             |
+| [0023](0023-agent-rules-in-agents-md.md)             | エージェント向けの共通手順を AGENTS.md に集約する | Accepted                                             |
 
 テンプレート: [template.md](template.md)
