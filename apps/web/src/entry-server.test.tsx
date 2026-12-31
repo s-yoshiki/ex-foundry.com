@@ -23,6 +23,29 @@ describe('renderRoute', () => {
     expect(view.getByText('DevToys for web')).toBeInTheDocument();
   });
 
+  it('includes one guide for each published product in the initial home HTML', () => {
+    const view = renderRouteIntoDocument('/');
+    const guides = within(view.getByRole('region', { name: 'EX FOUNDRY の使い方ガイド' }));
+
+    expect(guides.getAllByRole('link')).toHaveLength(4);
+    expect(guides.getByRole('link', { name: /JSONをCSVに変換/ })).toHaveAttribute(
+      'href',
+      '/entry/1101/',
+    );
+    expect(guides.getByRole('link', { name: /7人を3班に分ける/ })).toHaveAttribute(
+      'href',
+      '/entry/1201/',
+    );
+    expect(guides.getByRole('link', { name: /打率と出塁率を比較/ })).toHaveAttribute(
+      'href',
+      '/entry/1301/',
+    );
+    expect(guides.getByRole('link', { name: /マインスイーパー入門/ })).toHaveAttribute(
+      'href',
+      '/entry/1401/',
+    );
+  });
+
   it('renders a product page for a known slug', () => {
     const view = renderRouteIntoDocument('/products/kusoge');
 

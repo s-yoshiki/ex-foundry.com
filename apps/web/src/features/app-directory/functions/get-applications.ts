@@ -4,7 +4,7 @@ const applications = [
   {
     category: 'tool',
     description:
-      'エンコード・整形・ハッシュ・変換など、開発でよく使うツールをブラウザだけで完結させます。入力したデータはサーバーへ送信しません。',
+      'JSONの変換や文字列の整形をブラウザ内で実行できます。URLやDNSの診断にはサーバーを使用します。',
     host: 'devtoys.ex-foundry.com',
     name: 'DevToys for web',
     slug: 'devtoys',
@@ -23,8 +23,7 @@ const applications = [
   },
   {
     category: 'entertainment',
-    description:
-      '診断メーカー・画像加工・ネタ系ジェネレーターを手軽に。生成した結果はそのまま画像として共有できます。',
+    description: 'チーム分けや抽選のほか、診断や画像加工をブラウザで試せるツール集です。',
     host: 'maker.ex-foundry.com',
     name: 'ひまつぶし研究室',
     slug: 'maker',
