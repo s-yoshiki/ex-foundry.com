@@ -8,15 +8,15 @@ type HeadReplacement = {
 };
 
 function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 }
 
 export function escapeHtmlAttribute(value: string): string {
   return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/gu, '&amp;')
+    .replace(/</gu, '&lt;')
+    .replace(/>/gu, '&gt;')
+    .replace(/"/gu, '&quot;');
 }
 
 /**
@@ -33,9 +33,16 @@ export function replaceHeadTag(html: string, replacement: HeadReplacement): stri
     )}=")[^"]*(")`,
   );
 
-  return html.replace(pattern, `$1${escapeHtmlAttribute(replacement.content)}$2`);
+  return html.replace(
+    pattern,
+    (_match, prefix: string, suffix: string) =>
+      `${prefix}${escapeHtmlAttribute(replacement.content)}${suffix}`,
+  );
 }
 
 export function replaceTitle(html: string, title: string): string {
-  return html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtmlAttribute(title)}</title>`);
+  return html.replace(
+    /<title>[^<]*<\/title>/u,
+    () => `<title>${escapeHtmlAttribute(title)}</title>`,
+  );
 }

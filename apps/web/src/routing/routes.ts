@@ -13,19 +13,19 @@ export const SITE_NAME = 'EX FOUNDRY';
 export const ROUTES = [
   {
     description:
-      'EX FOUNDRYのプロダクト紹介、技術構成、リリース情報、運用上の判断を公開しています。',
+      'EX FOUNDRYの公式サービス一覧。開発ツール、ジェネレーター、ミニゲーム、プロ野球データ、資格試験の演習、公開APIを探せます。使い方や最新リリースも掲載しています。',
     id: 'home',
-    navLabel: 'プロダクト情報',
+    navLabel: 'ホーム',
     path: '/',
-    title: 'EX FOUNDRY - プロダクト情報と開発記録',
+    title: 'EX FOUNDRY｜Webサービス一覧と最新リリース',
   },
   {
     description:
-      'ex-foundry.comで公開しているWebアプリケーションの一覧です。開発ツール、ジェネレーター、データ可視化をブラウザだけで利用できます。',
+      'EX FOUNDRYのWebアプリ・公開API一覧。名前や用途で絞り込み、サービス紹介や各公開サイトへ移動できます。',
     id: 'apps',
     navLabel: 'アプリ一覧',
     path: '/apps',
-    title: '公開中のWebアプリケーション - EX FOUNDRY',
+    title: 'Webアプリ・公開API一覧 - EX FOUNDRY',
   },
   {
     description: 'EX FOUNDRYの目的、運用方針、このサイトを構成している技術スタックを紹介します。',
@@ -52,7 +52,7 @@ export const ROUTES = [
     description:
       'EX FOUNDRYで提供しているプロダクトの紹介、技術構成、リリース、運用情報をまとめています。',
     id: 'articles',
-    navLabel: 'プロダクト情報',
+    navLabel: '記事',
     path: '/articles',
     title: 'プロダクト情報 - EX FOUNDRY',
   },
@@ -94,7 +94,7 @@ function canonicalPath(path: string): string {
     return '/';
   }
 
-  return `/${path.replace(/^\/+|\/+$/g, '')}/`;
+  return `/${path.replace(/^\/+|\/+$/gu, '')}/`;
 }
 
 /** Matches a pathname to a route, tolerating a trailing slash. */

@@ -4,10 +4,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { blogContent } from './plugins/blog-content';
 import { staticRoutes } from './plugins/static-routes';
-import { structuredData } from './plugins/structured-data';
 
 export default defineConfig({
-  plugins: [tailwindcss(), react(), blogContent(), structuredData(), staticRoutes()],
+  plugins: [tailwindcss(), react(), blogContent(), staticRoutes()],
   test: {
     css: false,
     environment: 'happy-dom',

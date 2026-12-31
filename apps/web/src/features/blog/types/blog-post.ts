@@ -10,6 +10,8 @@ export const BLOG_CONTENT_TYPE_LABELS: Record<BlogContentType, string> = {
 export const BLOG_PRODUCT_LABELS: Record<string, string> = {
   'ex-foundry': 'EX FOUNDRY',
   devtoys: 'DevToys Web',
+  drillbox: 'どりるぼっくす',
+  kakomon: 'kakomon',
   maker: 'ひまつぶし研究室',
   npb: 'NPB Analysis',
   kusoge: 'クソゲーの森',

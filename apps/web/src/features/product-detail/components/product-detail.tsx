@@ -28,7 +28,7 @@ function ExternalCta({ application }: { application: Application }) {
       rel="noreferrer"
       target="_blank"
     >
-      アプリを開く
+      {application.kind === 'api' ? 'マニフェストを開く' : 'サイトを開く'}
       <ArrowUpRight aria-hidden="true" className="size-4" />
     </a>
   );

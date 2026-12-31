@@ -1,5 +1,6 @@
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import process from 'node:process';
 import { createServer, type Plugin } from 'vite';
 import { getAllPostAssets } from '../../../packages/blog-content/src/index';
 import { getApplications } from '../src/features/app-directory/functions/get-applications';
@@ -7,17 +8,24 @@ import { canonicalUrl, ROUTES, SITE_URL } from '../src/routing/routes';
 import type { RouteMeta } from '../src/routing/types';
 import { type BlogPostSummary, type BuiltBlogPost, loadBlogContent } from './blog-content';
 import { replaceHeadTag, replaceTitle } from './replace-head-tags';
+import {
+  articleStructuredData,
+  productStructuredData,
+  renderStructuredData,
+  routeStructuredData,
+} from './structured-data';
 
 type RenderRoute = (path: string, options?: { articleHtml?: string }) => string;
 
 /** `/about` -> `about/index.html`, so a static host can serve it directly. */
 export function outputFileName(path: string): string {
-  return path === '/' ? 'index.html' : `${path.replace(/^\//, '')}/index.html`;
+  return path === '/' ? 'index.html' : `${path.replace(/^\//u, '')}/index.html`;
 }
 
 export function renderRouteHtml(
   indexHtml: string,
   route: Pick<RouteMeta, 'description' | 'path' | 'title'>,
+  structuredData: readonly object[] = [],
 ): string {
   const url = canonicalUrl(route.path);
   let html = replaceTitle(indexHtml, route.title);
@@ -34,11 +42,11 @@ export function renderRouteHtml(
     html = replaceHeadTag(html, { content, matcher, valueAttribute });
   }
 
-  return html;
+  return html.replace('</head>', () => `${renderStructuredData(structuredData)}</head>`);
 }
 
 function replaceRootContent(indexHtml: string, content: string): string {
-  return indexHtml.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+  return indexHtml.replace('<div id="root"></div>', () => `<div id="root">${content}</div>`);
 }
 
 function summariesFrom(posts: readonly BuiltBlogPost[]): readonly BlogPostSummary[] {
@@ -113,7 +121,7 @@ export function staticRoutes(): Plugin {
 
       const ssrServer = await createServer({
         root,
-        server: { middlewareMode: true },
+        server: { middlewareMode: true, ws: false },
         appType: 'custom',
       });
 
@@ -124,7 +132,11 @@ export function staticRoutes(): Plugin {
         await Promise.all(
           ROUTES.map(async (route) => {
             const target = join(outDir, outputFileName(route.path));
-            const routeHtml = renderRouteHtml(indexHtml, route);
+            const routeHtml = renderRouteHtml(
+              indexHtml,
+              route,
+              routeStructuredData(route, applications, summaries),
+            );
 
             await mkdir(dirname(target), { recursive: true });
             await writeFile(target, replaceRootContent(routeHtml, renderRoute(route.path)), 'utf8');
@@ -134,12 +146,16 @@ export function staticRoutes(): Plugin {
         await Promise.all(
           posts.map(async (post) => {
             const articleIndex = join(outDir, outputFileName(post.path));
-            const contentFile = join(outDir, post.contentPath.replace(/^\//, ''));
-            const articleHtml = renderRouteHtml(indexHtml, {
-              description: post.description,
-              path: `${post.path}/`,
-              title: `${post.title} - EX FOUNDRY`,
-            });
+            const contentFile = join(outDir, post.contentPath.replace(/^\//u, ''));
+            const articleHtml = renderRouteHtml(
+              indexHtml,
+              {
+                description: post.description,
+                path: post.path,
+                title: `${post.title} - EX FOUNDRY`,
+              },
+              [articleStructuredData(post)],
+            );
 
             await mkdir(dirname(articleIndex), { recursive: true });
             await writeFile(
@@ -156,11 +172,15 @@ export function staticRoutes(): Plugin {
           applications.map(async (application) => {
             const productPath = `/products/${application.slug}`;
             const productIndex = join(outDir, outputFileName(productPath));
-            const productHtml = renderRouteHtml(indexHtml, {
-              description: application.description,
-              path: `${productPath}/`,
-              title: `${application.name} - EX FOUNDRY`,
-            });
+            const productHtml = renderRouteHtml(
+              indexHtml,
+              {
+                description: application.description,
+                path: productPath,
+                title: `${application.name} - EX FOUNDRY`,
+              },
+              [productStructuredData(application, productPath)],
+            );
 
             await mkdir(dirname(productIndex), { recursive: true });
             await writeFile(

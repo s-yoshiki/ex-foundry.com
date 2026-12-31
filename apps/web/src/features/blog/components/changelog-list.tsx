@@ -1,18 +1,16 @@
 import { useMemo } from 'react';
 import { PageHero } from '../../../components/page-hero';
 import { getBlogPosts } from '../functions/get-blog-posts';
+import { getReleasePosts } from '../functions/get-release-posts';
 import { BlogPostCard } from './blog-post-card';
 
 export function ChangelogList() {
-  const releases = useMemo(
-    () => getBlogPosts().filter((post) => post.contentType === 'release'),
-    [],
-  );
+  const releases = useMemo(() => getReleasePosts(getBlogPosts()), []);
 
   return (
     <section aria-labelledby="changelog-heading" className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <PageHero
-        description="DevToys for web、クソゲーの森、ひまつぶし研究室、NPB Analysis、EX FOUNDRY自体のリリース記事を日付順にまとめています。"
+        description="EX FOUNDRYの公開サービスとポータルのリリース記事を、新しい順にまとめています。"
         eyebrow="CHANGELOG"
         title="更新履歴"
         titleId="changelog-heading"

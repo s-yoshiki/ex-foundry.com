@@ -8,6 +8,7 @@ import {
 
 export const CATEGORY_LABELS = {
   data: 'データ',
+  education: '学習',
   entertainment: 'エンタメ',
   tool: 'ツール',
 } as const satisfies Record<ApplicationCategory, string>;

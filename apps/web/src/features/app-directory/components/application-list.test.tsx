@@ -22,7 +22,7 @@ describe('ApplicationList', () => {
     renderList('/apps');
 
     for (const application of getApplications()) {
-      expect(screen.getByRole('link', { name: new RegExp(application.name) })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: application.name })).toHaveAttribute(
         'href',
         `/products/${application.slug}/`,
       );
@@ -43,8 +43,8 @@ describe('ApplicationList', () => {
     renderList();
     await user.type(screen.getByLabelText('アプリケーションを検索'), 'NPB');
 
-    expect(screen.getByRole('link', { name: /NPB Analysis/ })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /DevToys/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'NPB Analysis' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'DevToys for web' })).not.toBeInTheDocument();
   });
 
   it('narrows the list when a category chip is selected', async () => {
@@ -53,18 +53,18 @@ describe('ApplicationList', () => {
     renderList();
 
     const categories = screen.getByRole('radiogroup', { name: 'カテゴリ' });
-    await user.click(within(categories).getByRole('radio', { name: /データ/ }));
+    await user.click(within(categories).getByRole('radio', { name: /データ/u }));
 
-    expect(screen.getByRole('link', { name: /NPB Analysis/ })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /DevToys/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'NPB Analysis' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'DevToys for web' })).not.toBeInTheDocument();
   });
 
   it('restores the filter from the URL', () => {
     renderList('/?q=devtoys');
 
     expect(screen.getByLabelText('アプリケーションを検索')).toHaveValue('devtoys');
-    expect(screen.getByRole('link', { name: /DevToys/ })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /NPB Analysis/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'DevToys for web' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'NPB Analysis' })).not.toBeInTheDocument();
   });
 
   it('writes the active filter into the URL', async () => {
@@ -72,7 +72,7 @@ describe('ApplicationList', () => {
     const navigations = renderList();
 
     const categories = screen.getByRole('radiogroup', { name: 'カテゴリ' });
-    await user.click(within(categories).getByRole('radio', { name: /ツール/ }));
+    await user.click(within(categories).getByRole('radio', { name: /ツール/u }));
 
     expect(navigations.at(-1)).toBe('/apps/?category=tool');
   });
@@ -93,7 +93,7 @@ describe('ApplicationList', () => {
 
     const total = getApplications().length;
 
-    expect(screen.getByText(/条件に一致するアプリケーションはありません/)).toBeInTheDocument();
+    expect(screen.getByText(/条件に一致するアプリケーションはありません/u)).toBeInTheDocument();
     expect(screen.queryAllByRole('link')).toHaveLength(0);
     expect(screen.getByText(`0件を表示中（全${total}件）`)).toBeInTheDocument();
   });
