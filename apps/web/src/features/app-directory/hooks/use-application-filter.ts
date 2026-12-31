@@ -14,7 +14,7 @@ import type { Application, CategoryFilterValue } from '../types/application';
  * Updates replace the history entry: typing in the search box should not fill
  * the back button with one entry per keystroke.
  */
-export function useApplicationFilter(applications: readonly Application[]) {
+export function useApplicationFilter(applications: readonly Application[], route: 'apps' | 'home') {
   const { location, navigate } = useNavigation();
 
   const filter = useMemo(() => parseApplicationSearchParams(location.search), [location.search]);
@@ -26,9 +26,9 @@ export function useApplicationFilter(applications: readonly Application[]) {
 
   const apply = useCallback(
     (next: typeof filter) => {
-      navigate(`${routePath('apps')}${toApplicationSearchString(next)}`, { replace: true });
+      navigate(`${routePath(route)}${toApplicationSearchString(next)}`, { replace: true });
     },
-    [navigate],
+    [navigate, route],
   );
 
   const setQuery = useCallback((query: string) => apply({ ...filter, query }), [apply, filter]);

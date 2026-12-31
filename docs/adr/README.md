@@ -34,5 +34,6 @@
 | [0022](0022-verify-without-build.md)                 | verify から独立した build 検証を除外する          | Accepted                                             |
 | [0023](0023-agent-rules-in-agents-md.md)             | エージェント向けの共通手順を AGENTS.md に集約する | Accepted                                             |
 | [0024](0024-practical-product-guides.md)             | トップページからプロダクトの使い方を案内する      | Accepted                                             |
+| [0025](0025-public-service-hub.md)                   | トップページを公開サービスのハブにする            | Accepted                                             |
 
 テンプレート: [template.md](template.md)

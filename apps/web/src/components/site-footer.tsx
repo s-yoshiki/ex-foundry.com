@@ -20,10 +20,13 @@ export function SiteFooter() {
         <nav aria-label="サイト" className="flex flex-col gap-2 text-sm">
           <p className="mb-1 font-semibold">サイト</p>
           <Link className="text-muted-foreground no-underline hover:text-foreground" to="home">
-            プロダクト情報
+            ホーム
           </Link>
           <Link className="text-muted-foreground no-underline hover:text-foreground" to="apps">
             アプリ一覧
+          </Link>
+          <Link className="text-muted-foreground no-underline hover:text-foreground" to="articles">
+            プロダクト情報・記事
           </Link>
           <Link className="text-muted-foreground no-underline hover:text-foreground" to="changelog">
             更新履歴

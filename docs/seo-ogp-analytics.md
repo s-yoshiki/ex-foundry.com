@@ -90,14 +90,14 @@ routeを追加しても、`ROUTES`へ登録すればsitemapへ自動で反映さ
 
 ### 構造化データ
 
-`plugins/structured-data.ts`はJSON-LDをビルド時に`<head>`へ挿入します。
+`plugins/static-routes.ts`は`plugins/structured-data.ts`を使い、ビルド時に該当ページの`<head>`へJSON-LDを挿入します。
 
-| 型                      | 用途                      | 入力                    |
-| ----------------------- | ------------------------- | ----------------------- |
-| `WebSite`               | サイト名、正規URL、言語   | `SITE_NAME`、`SITE_URL` |
-| `SiteNavigationElement` | 主要route                 | `ROUTES`                |
-| `ItemList`              | 公開アプリ一覧            | `getApplications()`     |
-| `WebApplication`        | 各アプリの名前・説明・URL | application定義         |
+| 型                                         | 用途                                                   | 入力                          |
+| ------------------------------------------ | ------------------------------------------------------ | ----------------------------- |
+| `WebSite`                                  | トップページでサイト名、正規URL、言語を宣言            | `SITE_NAME`、`SITE_URL`       |
+| `CollectionPage`、`ItemList`               | トップ、アプリ一覧、記事一覧、更新履歴で掲載項目を示す | `getApplications()`、記事一覧 |
+| `WebPage`、`WebApplication`、`DataCatalog` | プロダクト詳細でWebアプリや公開データの入口を示す      | application定義               |
+| `Article`                                  | 記事詳細で見出し、著者、公開日、正規URLを示す          | 記事のMarkdownとfront matter  |
 
 JSON-LDはクライアントで後から挿入せず、生成HTMLに含めます。アプリカードと
 構造化データの内容を一致させるため、公開アプリの情報は`getApplications()`側だけを
@@ -119,7 +119,7 @@ SPA内で未知のURLへ遷移した場合は`NotFoundPage`を表示します。
 4. 対応する`dist/<path>/index.html`が存在することを確認する
 5. title、description、canonical、OGPがroute固有の値になっていることを確認する
 6. `dist/sitemap.xml`へcanonical URLが1件だけ追加されていることを確認する
-7. JSON-LDへ追加すべきnavigationやapplication情報が反映されていることを確認する
+7. 一覧や詳細を追加した場合は、JSON-LDがそのページの表示内容と一致することを確認する
 
 ## OGP・X Card
 
@@ -278,6 +278,7 @@ curl -I https://ex-foundry.com/no-such-page
 
 - [Google Search Central: canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - [Google Search Central: sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+- [Google Search Central: クロール可能なリンク](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 - [Open Graph protocol](https://ogp.me/)
 - [Google Analytics: page_view](https://developers.google.com/analytics/devguides/collection/ga4/views)
 - [Google Analytics: SPAの計測](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications)

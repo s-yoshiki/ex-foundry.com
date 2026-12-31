@@ -14,7 +14,7 @@ const applications = [
   {
     category: 'entertainment',
     description:
-      'もぐら叩き・テトリス・オセロなど、しょうもない2Dミニゲームを登録不要ですぐに遊べます。暇つぶし用に思いついた分だけ増えていきます。',
+      'もぐら叩きなどの2Dミニゲームを、ブラウザで遊べます。ちょっとした空き時間に、登録なしで始められます。',
     host: 'kusoge.ex-foundry.com',
     name: 'クソゲーの森',
     slug: 'kusoge',
@@ -39,6 +39,27 @@ const applications = [
     slug: 'npb',
     stack: ['React', 'TypeScript', 'D3'],
     status: 'beta',
+  },
+  {
+    category: 'education',
+    description:
+      '資格試験の問題を分野や年度から探して演習できます。1問ごとに正誤と解説を確認できる学習サービスです。',
+    host: 'drillbox.ex-foundry.com',
+    name: 'どりるぼっくす',
+    slug: 'drillbox',
+    stack: ['React', 'TypeScript', 'TanStack Router'],
+    status: 'active',
+  },
+  {
+    category: 'data',
+    description:
+      '資格試験のカタログや公開問題をJSONで提供するAPIです。マニフェストからエンドポイントを確認できます。',
+    host: 'kakomon.ex-foundry.com',
+    kind: 'api',
+    name: 'kakomon',
+    slug: 'kakomon',
+    stack: ['JSON', 'S3', 'CloudFront'],
+    status: 'active',
   },
 ] as const satisfies readonly Application[];
 

@@ -1,7 +1,9 @@
 import { cn } from '@repo/ui';
 import { Link } from '../routing/link';
 import { useNavigation } from '../routing/navigation-context';
-import { matchRoute, ROUTES } from '../routing/routes';
+import { findRoute, matchRoute } from '../routing/routes';
+
+const NAV_ROUTES = (['home', 'apps', 'articles', 'changelog', 'about'] as const).map(findRoute);
 
 export function SiteNav({
   ariaLabel = 'サイト内',
@@ -17,21 +19,14 @@ export function SiteNav({
   const { location } = useNavigation();
   const active = matchRoute(location.pathname);
   const activeId = location.pathname.startsWith('/entry/')
-    ? 'home'
+    ? 'articles'
     : location.pathname.startsWith('/products/')
       ? 'apps'
       : active?.id;
-  const visibleRoutes = ROUTES.filter(
-    (route) =>
-      route.id === 'home' ||
-      route.id === 'apps' ||
-      route.id === 'changelog' ||
-      route.id === 'about',
-  );
 
   return (
     <nav aria-label={ariaLabel} className={cn('flex shrink-0 gap-1', className)}>
-      {visibleRoutes.map((route) => {
+      {NAV_ROUTES.map((route) => {
         const isActive = route.id === activeId;
 
         return (

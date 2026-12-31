@@ -10,9 +10,9 @@ export function AppsPage() {
   return (
     <section aria-labelledby="apps-heading" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
       <PageHero
-        description="開発や日々の作業で欲しくなった道具を、小さなWebアプリケーションとして公開しています。各アプリは登録なしで利用できます。"
+        description="EX FOUNDRYで公開しているWebアプリとAPIです。名前や用途で検索して、目的のサービスを開けます。"
         eyebrow="APPS"
-        title="公開中のWebアプリケーション"
+        title="Webアプリ・公開API一覧"
         titleId="apps-heading"
       />
 

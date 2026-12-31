@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { getApplications } from '../src/features/app-directory/functions/get-applications';
+import { findRoute } from '../src/routing/routes';
 import type { RouteMeta } from '../src/routing/types';
 import { escapeHtmlAttribute, replaceHeadTag, replaceTitle } from './replace-head-tags';
 import { outputFileName, renderRobots, renderRouteHtml, renderSitemap } from './static-routes';
+import { routeStructuredData } from './structured-data';
 
 const INDEX_HTML = `<!doctype html>
 <html lang="ja">
@@ -68,6 +71,31 @@ describe('escapeHtmlAttribute', () => {
 });
 
 describe('renderRouteHtml', () => {
+  it('describes the service collection only on the collection pages', () => {
+    const applications = getApplications();
+    const home = findRoute('home');
+    const html = renderRouteHtml(INDEX_HTML, home, routeStructuredData(home, applications, []));
+    const aboutHtml = renderRouteHtml(
+      INDEX_HTML,
+      aboutRoute,
+      routeStructuredData(aboutRoute, applications, []),
+    );
+
+    expect(html).toContain('"@type":"WebSite"');
+    expect(html).toContain(`"numberOfItems":${applications.length}`);
+    expect(aboutHtml).not.toContain('application/ld+json');
+  });
+
+  it('preserves literal replacement markers and protects the JSON-LD script boundary', () => {
+    const headline = 'Price $& </script>';
+    const html = renderRouteHtml(INDEX_HTML, { ...aboutRoute, title: headline }, [
+      { '@type': 'Article', headline },
+    ]);
+
+    expect(html).toContain('<title>Price $&amp; &lt;/script&gt;</title>');
+    expect(html).toContain('"headline":"Price $& \\u003c/script>"');
+  });
+
   it('rewrites title, description, and canonical for the route', () => {
     const html = renderRouteHtml(INDEX_HTML, aboutRoute);
 

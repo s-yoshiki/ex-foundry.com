@@ -1,4 +1,4 @@
-export const APPLICATION_CATEGORIES = ['tool', 'entertainment', 'data'] as const;
+export const APPLICATION_CATEGORIES = ['tool', 'entertainment', 'data', 'education'] as const;
 
 export type ApplicationCategory = (typeof APPLICATION_CATEGORIES)[number];
 
@@ -8,10 +8,11 @@ export type Application = {
   category: ApplicationCategory;
   description: string;
   host: `${string}.ex-foundry.com`;
+  kind?: 'api';
   name: string;
   /** Joins this application to its blog posts via `BlogPost.product`. */
   slug: string;
-  /** Technologies shown on the card and matched by the search box. */
+  /** Technologies listed on the detail page and matched by the search box. */
   stack: readonly string[];
   status: ApplicationStatus;
 };

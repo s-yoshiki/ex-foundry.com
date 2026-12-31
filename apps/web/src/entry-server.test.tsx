@@ -1,6 +1,7 @@
 import { within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderRoute } from './entry-server';
+import { getApplications } from './features/app-directory/functions/get-applications';
 
 function renderRouteIntoDocument(path: string, options?: { articleHtml?: string }) {
   document.body.innerHTML = `<div id="root">${renderRoute(path, options)}</div>`;
@@ -16,18 +17,37 @@ describe('renderRoute', () => {
     expect(view.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  it('renders the home page with the products grid', () => {
+  it('includes the public service links in the home page HTML', () => {
     const view = renderRouteIntoDocument('/');
+    const services = within(view.getByRole('region', { name: '公開サービス' }));
 
-    expect(view.getByRole('heading', { name: 'プロダクト一覧' })).toBeInTheDocument();
-    expect(view.getByText('DevToys for web')).toBeInTheDocument();
+    expect(view.getByRole('heading', { level: 1, name: 'EX FOUNDRY' })).toBeInTheDocument();
+    for (const application of getApplications()) {
+      const action = application.kind === 'api' ? 'マニフェストを開く' : 'サイトを開く';
+      expect(
+        services.getByRole('link', { name: `${application.name} の${action}` }),
+      ).toHaveAttribute('href', `https://${application.host}/`);
+      expect(services.getByRole('link', { name: application.name })).toHaveAttribute(
+        'href',
+        `/products/${application.slug}/`,
+      );
+    }
+  });
+
+  it('lists the newest releases first on the hub', () => {
+    const view = renderRouteIntoDocument('/');
+    const releases = within(view.getByRole('region', { name: '最新のリリース' }));
+    const dates = releases.getAllByRole('time').map((time) => time.getAttribute('datetime') ?? '');
+
+    expect(dates).toHaveLength(3);
+    expect(dates).toEqual(dates.toSorted((left, right) => right.localeCompare(left)));
   });
 
   it('includes one guide for each published product in the initial home HTML', () => {
     const view = renderRouteIntoDocument('/');
     const guides = within(view.getByRole('region', { name: 'EX FOUNDRY の使い方ガイド' }));
 
-    expect(guides.getAllByRole('link')).toHaveLength(4);
+    expect(guides.getAllByRole('link')).toHaveLength(getApplications().length);
     expect(guides.getByRole('link', { name: /JSONをCSVに変換/ })).toHaveAttribute(
       'href',
       '/entry/1101/',
@@ -43,6 +63,14 @@ describe('renderRoute', () => {
     expect(guides.getByRole('link', { name: /マインスイーパー入門/ })).toHaveAttribute(
       'href',
       '/entry/1401/',
+    );
+    expect(guides.getByRole('link', { name: /資格試験の問題を解く/ })).toHaveAttribute(
+      'href',
+      '/entry/1601/',
+    );
+    expect(guides.getByRole('link', { name: /公開APIで試験カタログと問題を探す/ })).toHaveAttribute(
+      'href',
+      '/entry/1701/',
     );
   });
 

@@ -33,7 +33,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex h-14 items-center gap-4">
+        <div className="flex h-14 items-center gap-2 sm:gap-4">
           <Link
             aria-label="EX FOUNDRY トップ"
             className="flex shrink-0 items-center gap-2.5 no-underline"
@@ -41,18 +41,18 @@ export function SiteHeader() {
           >
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary font-mono text-sm font-extrabold text-primary-foreground"
+              className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary font-mono text-sm font-extrabold text-primary-foreground sm:size-9"
             >
               EX
             </span>
-            <span className="text-sm font-semibold tracking-tight">EX FOUNDRY</span>
+            <span className="text-xs font-semibold tracking-tight sm:text-sm">EX FOUNDRY</span>
           </Link>
 
-          <div className="mx-auto hidden w-full max-w-sm shrink md:block">
+          <div className="mx-auto hidden w-full min-w-0 max-w-sm shrink lg:block">
             <BlogSearch compact={true} />
           </div>
 
-          <div className="ml-auto hidden shrink-0 items-center gap-2 md:flex">
+          <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
             <SiteNav />
             <ThemeToggle />
             <a
@@ -66,7 +66,7 @@ export function SiteHeader() {
             </a>
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 md:hidden">
+          <div className="ml-auto flex shrink-0 items-center gap-1 lg:hidden">
             <ThemeToggle />
             <button
               aria-controls={menuId}
@@ -86,15 +86,14 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <div className="border-t py-3 md:hidden">
-          <BlogSearch compact={true} />
-        </div>
-
         <div
-          className="absolute inset-x-4 top-full z-50 mt-2 rounded-xl border bg-popover p-2 shadow-lg sm:inset-x-6 md:hidden"
+          className="absolute inset-x-4 top-full z-50 mt-2 rounded-xl border bg-popover p-2 shadow-lg sm:inset-x-6 lg:hidden"
           hidden={!menuOpen}
           id={menuId}
         >
+          <div className="px-2 pt-2 pb-3">
+            <BlogSearch compact={true} />
+          </div>
           <SiteNav
             ariaLabel="モバイルサイト内"
             className="flex-col items-stretch gap-1"

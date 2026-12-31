@@ -74,6 +74,24 @@ describe('App shell', () => {
 });
 
 describe('pages', () => {
+  it('filters services on the hub and keeps article search separate', async () => {
+    const user = userEvent.setup();
+    const navigations = renderApp(<HomePage />, '/?q=NPB');
+    const directory = within(screen.getByRole('region', { name: '公開サービス' }));
+    const search = directory.getByRole('searchbox', { name: 'アプリケーションを検索' });
+
+    expect(search).toHaveValue('NPB');
+    expect(screen.getAllByRole('searchbox', { name: '記事を検索' })[0]).toHaveValue('');
+    expect(directory.queryByRole('link', { name: 'DevToys for web' })).not.toBeInTheDocument();
+
+    await user.clear(search);
+    await user.click(directory.getByRole('radio', { name: /ツール/u }));
+
+    expect(navigations.at(-1)).toBe('/?category=tool');
+    expect(directory.getByRole('link', { name: 'DevToys for web' })).toBeInTheDocument();
+    expect(directory.queryByRole('link', { name: 'NPB Analysis' })).not.toBeInTheDocument();
+  });
+
   it('sets the document title from the route manifest', () => {
     renderApp(<AboutPage />, '/about');
 
@@ -99,7 +117,7 @@ describe('pages', () => {
 
     renderApp(<ContactPage />, '/contact');
     expect(screen.getByRole('heading', { name: 'お問い合わせ' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /GitHub Issuesで記事を知らせる/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /GitHub Issuesで記事を知らせる/u })).toHaveAttribute(
       'href',
       'https://github.com/s-yoshiki/ex-foundry.com/issues/new',
     );

@@ -5,21 +5,28 @@ import { useApplications } from '../hooks/use-applications';
 import { ApplicationCard } from './application-card';
 import { ApplicationFilter } from './application-filter';
 
-export function ApplicationList() {
+export function ApplicationList({
+  heading = 'アプリケーション',
+  route = 'apps',
+  sectionId,
+}: {
+  heading?: string;
+  route?: 'apps' | 'home';
+  sectionId?: string;
+} = {}) {
   const headingId = useId();
   const applications = useApplications();
-  const { category, query, setCategory, setQuery, visibleApplications } =
-    useApplicationFilter(applications);
+  const { category, query, setCategory, setQuery, visibleApplications } = useApplicationFilter(
+    applications,
+    route,
+  );
 
   const options = useMemo(() => buildCategoryOptions(applications), [applications]);
 
   return (
-    <section aria-labelledby={headingId}>
-      <h2
-        className="mb-5 font-mono text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase"
-        id={headingId}
-      >
-        アプリケーション
+    <section aria-labelledby={headingId} className="min-w-0 scroll-mt-20" id={sectionId}>
+      <h2 className="mb-5 text-2xl font-bold tracking-tight" id={headingId}>
+        {heading}
       </h2>
 
       <ApplicationFilter
@@ -39,7 +46,7 @@ export function ApplicationList() {
           条件に一致するアプリケーションはありません。検索語やカテゴリを変更してください。
         </p>
       ) : (
-        <ul className="grid list-none grid-cols-1 gap-3.5 p-0 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
           {visibleApplications.map((application) => (
             <li key={application.host}>
               <ApplicationCard application={application} />
