@@ -10,13 +10,30 @@ import { BlogSectionHeading } from './blog-section-heading';
 const LATEST_POST_COUNT = 3;
 
 export function BlogHome() {
+  const guidesHeadingId = useId();
   const productsHeadingId = useId();
   const applications = getApplications();
   const posts = getBlogPosts();
+  const guides = applications.flatMap(({ slug }) => {
+    const guide = posts.find((post) => post.product === slug && post.contentType === 'product');
+    return guide ? [guide] : [];
+  });
   const latestPosts = posts.slice(0, LATEST_POST_COUNT);
 
   return (
     <div>
+      <section
+        aria-labelledby={guidesHeadingId}
+        className="mx-auto max-w-7xl px-4 pt-9 pb-8 sm:px-6 sm:pt-12"
+      >
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl" id={guidesHeadingId}>
+          EX FOUNDRY の使い方ガイド
+        </h1>
+        <div className="mt-6">
+          <BlogPostBand posts={guides} />
+        </div>
+      </section>
+
       <section
         aria-labelledby={productsHeadingId}
         className="mx-auto max-w-7xl px-4 pt-9 pb-12 sm:px-6 sm:pt-12 sm:pb-14"
@@ -26,12 +43,12 @@ export function BlogHome() {
             <p className="mb-2 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
               EX FOUNDRY / PRODUCTS
             </p>
-            <h1
+            <h2
               className="text-2xl font-semibold tracking-tight sm:text-3xl"
               id={productsHeadingId}
             >
               プロダクト一覧
-            </h1>
+            </h2>
           </div>
           <p className="rounded-full border bg-card px-3 py-1.5 text-xs text-muted-foreground">
             <span className="font-semibold text-foreground">{applications.length}</span>件公開中
